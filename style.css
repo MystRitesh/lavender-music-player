@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #e0d4ff, #c2b2ff);
+  overflow: hidden;
+  color: #eee;
+}
+
+/* 🌸 BIGGER + DARKER PETALS */
+.bg-dots::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(160,110,255,0.95) 9px, transparent 10px);
+  background-size: 240px 240px;
+  animation: drift 40s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to { background-position: 300px 500px; }
+}
+
+/* CENTERING */
+.center-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* DARK GLASS CARDS */
+.card {
+  width: 300px;
+  padding: 24px;
+  border-radius: 28px;
+  background: rgba(45, 25, 80, 0.65);
+  backdrop-filter: blur(30px);
+  box-shadow:
+    0 25px 55px rgba(60, 30, 140, 0.75),
+    inset 0 0 25px rgba(255,255,255,0.12);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* ✨ CARD HOVER */
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow:
+    0 35px 75px rgba(120, 80, 255, 0.9),
+    inset 0 0 30px rgba(255,255,255,0.18);
+}
+
+/* FILE INPUT */
+.file-input {
+  display: inline-block;
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 14px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.file-input:hover {
+  background: rgba(200,160,255,0.45);
+  transform: scale(1.05);
+}
+
+.file-input input {
+  display: none;
+}
+
+/* QUEUE */
+.queue-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.queue-card li {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.22);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* 🎶 QUEUE HOVER */
+.queue-card li:hover {
+  background: rgba(200,160,255,0.6);
+  transform: translateX(8px) scale(1.03);
+}
+
+/* VISUALIZER */
+.visualizer-card {
+  height: 260px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* CONTROL BAR */
+.control-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 950px;
+  padding: 18px 24px;
+  border-radius: 30px;
+  background: rgba(70, 45, 140, 0.6);
+  backdrop-filter: blur(30px);
+  box-shadow: 0 20px 40px rgba(120,80,255,0.6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* ✨ BAR HOVER */
+.control-bar:hover {
+  transform: translateX(-50%) translateY(-6px);
+  box-shadow: 0 30px 60px rgba(150,110,255,0.9);
+}
+
+/* BUTTONS */
+.control-bar button {
+  background: #b38cff;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 🎛 BUTTON HOVER */
+.control-bar button:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 22px rgba(200,160,255,1);
+}
+
+.controls-left,
+.controls-center,
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 5px;
+  background: linear-gradient(90deg, #cbb7ff, #f0e9ff);
+  border-radius: 5px;
+}
